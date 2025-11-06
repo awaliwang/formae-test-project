@@ -1,0 +1,44 @@
+/*
+ * © 2025 Platform Engineering Labs Inc.
+ *
+ * SPDX-License-Identifier: FSL-1.1-ALv2
+ */
+
+amends "@formae/forma.pkl"
+import "@formae/formae.pkl"
+
+import "@aws/aws.pkl"
+import "@aws/s3/bucket.pkl"
+
+
+properties {
+  name = new formae.Prop {
+    flag = "name"
+    default = "my-name"
+  }
+}
+
+forma {
+  new formae.Stack {
+    label = "my-stack"
+    description = "Stack for my resources"
+  }
+
+  new formae.Target {
+    label = "test-default-aws-target"
+    discoverable = true
+    config = new aws.Config {
+      region = "us-east-1"
+    }
+  }
+
+  // My Resources
+  new bucket.Bucket {
+    label = "my-s3-bucket"
+    bucketName = "my-first-bucket-12345678909090"
+  }
+  new bucket.Bucket {
+    label = "another-s3-bucket"
+    bucketName = "my-second-bucket-12345678909090"
+  }
+}

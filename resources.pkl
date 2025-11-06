@@ -1,0 +1,52 @@
+amends "@formae/forma.pkl"
+import "@formae/formae.pkl"
+
+// Resource imports
+import "@aws/s3/bucket.pkl"
+
+forma {
+
+  local myStack = new formae.Stack {
+    // Please provide a stack to bring the resources in this Forma under management
+    // label = ""
+    description = "This was generated"
+  }
+  myStack
+
+
+  local testDefaultAwsTarget = new formae.Target {
+    label = "test-default-aws-target"
+    namespace = "AWS"
+    config {
+      Type = "AWS"
+      Region = "us-east-1"
+    }
+  }
+  testDefaultAwsTarget
+
+  new bucket.Bucket {
+    label = "li-clickclick-bucket-yippee"
+    bucketEncryption = new bucket.BucketEncryption {
+      serverSideEncryptionConfiguration = new Listing { new bucket.ServerSideEncryptionRule {
+          bucketKeyEnabled = true
+          serverSideEncryptionByDefault = new bucket.ServerSideEncryptionByDefault {
+            sseAlgorithm = "AES256"
+          }
+        } }
+    }
+    bucketName = "li-clickclick-bucket-yippee"
+    ownershipControls = new bucket.OwnershipControls {
+      rules = new Listing { new bucket.OwnershipControlsRule {
+          objectOwnership = "BucketOwnerEnforced"
+        } }
+    }
+    publicAccessBlockConfiguration = new bucket.PublicAccessBlockConfiguration {
+      blockPublicAcls = true
+      blockPublicPolicy = true
+      ignorePublicAcls = true
+      restrictPublicBuckets = true
+    }
+    target = testDefaultAwsTarget.res
+    stack = myStack.res
+  }
+}

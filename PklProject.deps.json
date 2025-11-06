@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "resolvedDependencies": {
+    "package://hub.platform.engineering/plugins/pkl/schema/pkl/formae/formae@0": {
+      "type": "remote",
+      "uri": "projectpackage://hub.platform.engineering/plugins/pkl/schema/pkl/formae/formae@0.75.0",
+      "checksums": {
+        "sha256": "de74e3d4c1b32fde5f98361a5ab9a481f200b29f0d1f965d7aab5825c875b9e8"
+      }
+    },
+    "package://hub.platform.engineering/plugins/aws/schema/pkl/aws/aws@0": {
+      "type": "remote",
+      "uri": "projectpackage://hub.platform.engineering/plugins/aws/schema/pkl/aws/aws@0.75.0",
+      "checksums": {
+        "sha256": "da97f3ab84651ca472af5beeb68d2528cb4752d88f441bfaa34352e5df801c17"
+      }
+    }
+  }
+}
